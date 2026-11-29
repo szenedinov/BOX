@@ -24,7 +24,13 @@ router.post('/logreg', async function (req, res, next) {
       req.session.authError = 'Неверное имя пользователя или пароль.';
       return res.redirect('/logreg');
     }
+    await new Promise(function (resolve, reject) {
+      req.session.regenerate(function (error) { error ? reject(error) : resolve(); });
+    });
     req.session.userId = user._id.toString();
+    await new Promise(function (resolve, reject) {
+      req.session.save(function (error) { error ? reject(error) : resolve(); });
+    });
     res.redirect('/');
   } catch (error) {
     if (error.code === 11000) {
@@ -33,6 +39,15 @@ router.post('/logreg', async function (req, res, next) {
     }
     next(error);
   }
+});
+
+
+router.post('/logout', function (req, res, next) {
+  req.session.destroy(function (error) {
+    if (error) return next(error);
+    res.clearCookie('boxclub.sid');
+    res.redirect('/');
+  });
 });
 
 module.exports = router;
