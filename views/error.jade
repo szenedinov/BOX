@@ -1,0 +1,9 @@
+extends layout
+
+block content
+  main.error-page
+    p.eyebrow BOX CLUB
+    h1= message
+    if error && error.status
+      pre= error.status
+    a.button.button-dark(href='/') На главную <span>↗</span>
