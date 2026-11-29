@@ -1,19 +1,19 @@
 const express = require('express');
+const path = require('path');
+const indexRouter = require('./routes/index');
 const app = express();
-const port = process.env.PORT || 3000;
 
+app.set('views', path.join(__dirname, 'views'));
+app.set('view engine', 'ejs');
 app.use(express.urlencoded({ extended: false }));
+app.use(express.static(path.join(__dirname, 'public')));
+app.use('/', indexRouter);
 
-app.get('/', function (req, res) {
-  res.send('<!doctype html><html lang="ru"><meta charset="utf-8"><title>BOX Club</title><body><h1>BOX Club</h1><p>Бокс — твой темп, твои правила.</p><form method="post"><label>Вопрос о тренировках <input name="message" required></label><button>Отправить</button></form></body></html>');
+app.use(function (req, res) {
+  res.status(404).render('error', { title: 'Страница не найдена' });
 });
 
-app.post('/', function (req, res) {
-  const message = String(req.body.message || '').trim();
-  res.send('<!doctype html><html lang="ru"><meta charset="utf-8"><title>BOX Club</title><body><h1>Спасибо за интерес к BOX Club</h1><p>Заявка принята.</p><a href="/">На главную</a></body></html>');
-  console.log('Получен вопрос о тренировках длиной', message.length);
-});
-
+const port = process.env.PORT || 3000;
 app.listen(port, function () {
   console.log('BOX Club запущен на порту ' + port);
 });

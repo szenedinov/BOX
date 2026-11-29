@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="ru">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title><%= title %></title></head>
+<body>
+  <h1><%= title %></h1>
+  <p>Бокс — это уверенность, фокус и энергия, которую забираешь с собой.</p>
+  <% if (notice) { %><p><%= notice %></p><% } %>
+  <form action="/feedback" method="post">
+    <label>Вопрос о тренировках <input name="message" required></label>
+    <button type="submit">Отправить</button>
+  </form>
+</body>
+</html>
