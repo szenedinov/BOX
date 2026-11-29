@@ -1,3 +1,2 @@
-<!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title><%= title %></title></head>
-<body><a href="/">← Все тренировки</a><h1><%= training.title %></h1><p><%= training.description %></p><dl><dt>Уровень</dt><dd><%= training.level %></dd><dt>Длительность</dt><dd><%= training.duration %></dd><dt>Тренер</dt><dd><%= training.coach %></dd></dl></body></html>
+<% layout('layouts/page') %>
+<a href="/">← Все тренировки</a><h1><%= training.title %></h1><p><%= training.description %></p><dl><dt>Уровень</dt><dd><%= training.level %></dd><dt>Длительность</dt><dd><%= training.duration %></dd><dt>Тренер</dt><dd><%= training.coach %></dd></dl>
