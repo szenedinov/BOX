@@ -1,5 +1,6 @@
 const express = require('express');
 const path = require('path');
+const session = require('express-session');
 const indexRouter = require('./routes/index');
 const trainingsRouter = require('./routes/trainings');
 const app = express();
@@ -9,6 +10,13 @@ app.set('views', path.join(__dirname, 'views'));
 app.engine('ejs', engine);
 app.set('view engine', 'ejs');
 app.use(express.urlencoded({ extended: false }));
+app.use(session({
+  name: 'boxclub.sid',
+  secret: process.env.SESSION_SECRET || 'development-only-change-me',
+  resave: false,
+  saveUninitialized: false,
+  cookie: { httpOnly: true, sameSite: 'lax', maxAge: 1000 * 60 * 60 * 24 }
+}));
 app.use(express.static(path.join(__dirname, 'public')));
 app.use(function (req, res, next) {
   res.locals.navItems = require('./data/trainings');
