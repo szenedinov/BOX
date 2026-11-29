@@ -21,7 +21,4 @@ app.use(function (req, res) {
   res.status(404).render('error', { title: 'Страница не найдена' });
 });
 
-const port = process.env.PORT || 3000;
-app.listen(port, function () {
-  console.log('BOX Club запущен на порту ' + port);
-});
+module.exports = app;
