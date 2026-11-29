@@ -5,9 +5,10 @@
   <h1><%= title %></h1>
   <p>Бокс — это уверенность, фокус и энергия, которую забираешь с собой.</p>
   <% if (notice) { %><p><%= notice %></p><% } %>
-  <form action="/feedback" method="post">
-    <label>Вопрос о тренировках <input name="message" required></label>
-    <button type="submit">Отправить</button>
-  </form>
+  <h2>Тренировки</h2>
+  <ul><% trainings.forEach(function(training) { %>
+    <li><a href="/trainings/<%= training.slug %>"><%= training.title %></a> — <%= training.level %></li>
+  <% }); %></ul>
+  <form action="/feedback" method="post"><label>Вопрос о тренировках <input name="message" required></label><button type="submit">Отправить</button></form>
 </body>
 </html>
