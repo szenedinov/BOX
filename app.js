@@ -1,27 +1,19 @@
-var express = require('express');
-var path = require('path');
-var cookieParser = require('cookie-parser');
-var logger = require('morgan');
-var indexRouter = require('./routes/index');
+const express = require('express');
+const app = express();
+const port = process.env.PORT || 3000;
 
-var app = express();
-app.set('views', path.join(__dirname, 'views'));
-app.set('view engine', 'jade');
-app.use(logger('dev'));
-app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
-app.use(cookieParser());
-app.use(express.static(path.join(__dirname, 'public')));
-app.use('/', indexRouter);
 
-app.use(function (req, res, next) {
-  var err = new Error('Страница не найдена');
-  err.status = 404;
-  next(err);
-});
-app.use(function (err, req, res, next) {
-  res.status(err.status || 500);
-  res.render('error', { title: 'Ошибка', message: err.message, error: app.get('env') === 'development' ? err : {} });
+app.get('/', function (req, res) {
+  res.send('<!doctype html><html lang="ru"><meta charset="utf-8"><title>BOX Club</title><body><h1>BOX Club</h1><p>Бокс — твой темп, твои правила.</p><form method="post"><label>Вопрос о тренировках <input name="message" required></label><button>Отправить</button></form></body></html>');
 });
 
-module.exports = app;
+app.post('/', function (req, res) {
+  const message = String(req.body.message || '').trim();
+  res.send('<!doctype html><html lang="ru"><meta charset="utf-8"><title>BOX Club</title><body><h1>Спасибо за интерес к BOX Club</h1><p>Заявка принята.</p><a href="/">На главную</a></body></html>');
+  console.log('Получен вопрос о тренировках длиной', message.length);
+});
+
+app.listen(port, function () {
+  console.log('BOX Club запущен на порту ' + port);
+});
