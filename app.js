@@ -10,6 +10,10 @@ app.engine('ejs', engine);
 app.set('view engine', 'ejs');
 app.use(express.urlencoded({ extended: false }));
 app.use(express.static(path.join(__dirname, 'public')));
+app.use(function (req, res, next) {
+  res.locals.navItems = require('./data/trainings');
+  next();
+});
 app.use('/', indexRouter);
 app.use('/trainings', trainingsRouter);
 
