@@ -18,3 +18,5 @@ db.trainings.find().sort({ title: 1 })
 ```
 
 URI базы можно переопределить переменной `MONGODB_URI`; имя базы — `MONGODB_DB`.
+
+Сессии браузера тоже сохраняются в MongoDB, в коллекции `sessions`.
