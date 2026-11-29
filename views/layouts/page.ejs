@@ -14,7 +14,7 @@
     <nav class="main-nav" aria-label="Главная навигация">
       <a href="/#training">Тренировки</a><% if (navItems) { navItems.forEach(function(item) { %><a href="/trainings/<%= item.slug %>"><%= item.title %></a><% }); } %><a href="/#club">О клубе</a><a href="/#schedule">Расписание</a>
     </nav>
-    <a class="header-cta" href="/logreg">Войти</a>
+    <% if (user) { %><span class="user-greeting">Привет, <%= user.username %></span><a class="header-cta" href="/#join">Записаться</a><% } else { %><a class="header-cta" href="/logreg">Войти</a><% } %>
   </header>
   <main><%- body %></main>
   <footer class="site-footer"><a class="brand brand-footer" href="/"><span class="brand-mark">B</span><span class="brand-name">BOX</span><span class="brand-club">CLUB</span></a><p>Двигайся в своём темпе.</p><span class="footer-meta">© BOX CLUB</span></footer>

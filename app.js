@@ -26,7 +26,8 @@ app.use(function (req, res, next) {
   res.locals.visitCount = req.session.visits || 0;
   next();
 });
-app.use(require('./middlewares/createMenu')); 
+app.use(require('./middlewares/createMenu'));
+app.use(require('./middlewares/createUser'));
 app.use('/', authRouter);
 app.use('/', indexRouter);
 app.use('/trainings', trainingsRouter);
