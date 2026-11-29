@@ -1,0 +1,12 @@
+const app = require('../app');
+const { connect } = require('../config/mongo');
+
+const port = process.env.PORT || 3000;
+connect().then(function () {
+  app.listen(port, function () {
+    console.log('BOX Club запущен на порту ' + port);
+  });
+}).catch(function (error) {
+  console.error('Не удалось подключиться к MongoDB:', error.message);
+  process.exit(1);
+});
