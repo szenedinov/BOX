@@ -1,14 +1,23 @@
 const express = require('express');
 const router = express.Router();
-const trainings = require('../data/trainings');
+const { Training } = require('../models/training');
 
-router.get('/', function (req, res) {
-  res.render('index', { title: 'BOX Club — бокс для каждого', trainings: trainings });
+router.get('/', async function (req, res, next) {
+  try {
+    const trainings = await Training.find().sort({ order: 1 });
+    res.render('index', { title: 'BOX Club — бокс для каждого', trainings: trainings });
+  } catch (error) {
+    next(error);
+  }
 });
 
 router.post('/feedback', function (req, res) {
   const message = String(req.body.message || '').trim();
-  res.render('index', { title: 'BOX Club — бокс для каждого', trainings: trainings, notice: message ? 'Спасибо! Мы скоро свяжемся.' : 'Напиши, чем помочь.' });
+  res.render('index', {
+    title: 'BOX Club — бокс для каждого',
+    trainings: [],
+    notice: message ? 'Спасибо! Мы скоро свяжемся.' : 'Напиши, чем помочь.'
+  });
 });
 
 module.exports = router;

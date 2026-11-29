@@ -18,7 +18,12 @@ app.use('/', indexRouter);
 app.use('/trainings', trainingsRouter);
 
 app.use(function (req, res) {
-  res.status(404).render('error', { title: 'Страница не найдена' });
+  res.status(404).render('error', { title: 'Страница не найдена', message: 'Такой страницы нет.' });
+});
+
+app.use(function (error, req, res, next) {
+  console.error(error);
+  res.status(error.status || 500).render('error', { title: 'Ошибка сервера', message: 'Не удалось загрузить страницу.' });
 });
 
 module.exports = app;
