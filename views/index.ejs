@@ -1,9 +1,31 @@
 <% layout('layouts/page') %>
-<h1><%= title %></h1>
-  <p>Бокс — это уверенность, фокус и энергия, которую забираешь с собой.</p>
-  <% if (typeof notice !== 'undefined' && notice) { %><p><%= notice %></p><% } %>
+<section class="hero-section" id="club">
+  <div class="hero-copy">
+    <p class="eyebrow">BOX CLUB</p>
+    <h1>Бокс для каждого</h1>
+    <p>Бокс — это уверенность, фокус и энергия, которую забираешь с собой.</p>
+    <a class="button button-light" href="#training">Выбрать тренировку ↗</a>
+  </div>
+</section>
+<section class="container py-5" id="training">
   <h2>Тренировки</h2>
-  <ul><% trainings.forEach(function(training) { %>
+  <ul><% trainings.forEach(function (training) { %>
     <li><a href="/trainings/<%= training.slug %>"><%= training.title %></a> — <%= training.level %></li>
   <% }); %></ul>
-  <form action="/feedback" method="post"><label>Вопрос о тренировках <input name="message" required></label><button type="submit">Отправить</button></form>
+</section>
+<section class="container py-4" id="schedule">
+  <h2>Расписание</h2>
+  <p>18:30 — Бокс с нуля</p>
+  <p>ВТ / ЧТ, 19:00 — Работа в парах</p>
+  <p>Расписание демонстрационное.</p>
+</section>
+<section class="join-section" id="join">
+  <div class="join-copy"><h2>Готов выйти на тренировку?</h2></div>
+  <div class="join-side">
+    <% if (typeof notice !== 'undefined' && notice) { %><p><%= notice %></p><% } %>
+    <form class="join-form" action="/feedback" method="post">
+      <input class="form-control" name="message" placeholder="Напиши вопрос или оставь контакт" required>
+      <button class="button button-light" type="submit">Записаться ↗</button>
+    </form>
+  </div>
+</section>

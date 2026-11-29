@@ -1,2 +1,2 @@
 <% layout('layouts/page') %>
-<a href="/">← Все тренировки</a><h1><%= training.title %></h1><p><%= training.description %></p><dl><dt>Уровень</dt><dd><%= training.level %></dd><dt>Длительность</dt><dd><%= training.duration %></dd><dt>Тренер</dt><dd><%= training.coach %></dd></dl>
+<section class="section training-detail"><p class="eyebrow">ПРОГРАММА BOX CLUB</p><h1><%= training.title %></h1><p class="hero-lede"><%= training.description %></p><dl><dt>Уровень</dt><dd><%= training.level %></dd><dt>Длительность</dt><dd><%= training.duration %></dd><dt>Тренер</dt><dd><%= training.coach %></dd></dl><a class="button button-dark" href="/#join">Записаться <span>↗</span></a></section>

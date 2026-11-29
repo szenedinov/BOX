@@ -3,14 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="BOX Club — бокс для любого уровня подготовки.">
   <title><%= title %></title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="/stylesheets/style.css">
 </head>
 <body>
-  <header><a href="/">BOX Club</a></header>
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="BOX Club — на главную"><span class="brand-mark">B</span><span class="brand-name">BOX</span><span class="brand-club">CLUB</span></a>
+    <nav class="main-nav" aria-label="Главная навигация">
+      <a href="/#training">Тренировки</a><a href="/#club">О клубе</a><a href="/#schedule">Расписание</a>
+    </nav>
+    <a class="header-cta" href="/#join">Записаться</a>
+  </header>
   <main><%- body %></main>
-  <footer>Двигайся в своём темпе · BOX Club</footer>
+  <footer class="site-footer"><a class="brand brand-footer" href="/"><span class="brand-mark">B</span><span class="brand-name">BOX</span><span class="brand-club">CLUB</span></a><p>Двигайся в своём темпе.</p><span class="footer-meta">© BOX CLUB</span></footer>
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
