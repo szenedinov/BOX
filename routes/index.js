@@ -7,7 +7,7 @@ router.get('/', async function (req, res, next) {
     const trainings = await Training.find().sort({ order: 1 });
     const notice = req.session.notice;
     delete req.session.notice;
-    res.render('index', { title: 'BOX Club — бокс для каждого', trainings: trainings, notice: notice });
+    res.render('index', { title: 'BOX Club — бокс для каждого', trainings: trainings, notice: notice, visitCount: res.locals.visitCount });
   } catch (error) {
     next(error);
   }
