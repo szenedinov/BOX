@@ -4,6 +4,7 @@ const session = require('express-session');
 const MongoStore = require('connect-mongo');
 const indexRouter = require('./routes/index');
 const trainingsRouter = require('./routes/trainings');
+const authRouter = require('./routes/auth');
 const app = express();
 const engine = require('ejs-mate');
 
@@ -26,6 +27,7 @@ app.use(function (req, res, next) {
   next();
 });
 app.use(require('./middlewares/createMenu')); 
+app.use('/', authRouter);
 app.use('/', indexRouter);
 app.use('/trainings', trainingsRouter);
 
