@@ -3,8 +3,10 @@ const path = require('path');
 const indexRouter = require('./routes/index');
 const trainingsRouter = require('./routes/trainings');
 const app = express();
+const engine = require('ejs-mate');
 
 app.set('views', path.join(__dirname, 'views'));
+app.engine('ejs', engine);
 app.set('view engine', 'ejs');
 app.use(express.urlencoded({ extended: false }));
 app.use(express.static(path.join(__dirname, 'public')));
