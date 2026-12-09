@@ -1,12 +1,15 @@
 const express = require('express');
 const router = express.Router();
-const trainings = require('../data/trainings');
+const { Training } = require('../models/training');
 
-router.get('/:slug', function (req, res, next) {
-  const { slug } = req.params;
-  const training = trainings.find(function (item) { return item.slug === slug; });
-  if (!training) return next();
-  res.render('training', { title: training.title, training: training });
+router.get('/:slug', async function (req, res, next) {
+  try {
+    const training = await Training.findOne({ slug: req.params.slug });
+    if (!training) return next();
+    res.render('training', { title: training.title, training: training });
+  } catch (error) {
+    next(error);
+  }
 });
 
 module.exports = router;
