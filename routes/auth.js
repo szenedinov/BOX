@@ -4,7 +4,9 @@ const { User } = require('../models/user');
 const router = express.Router();
 
 router.get('/logreg', function (req, res) {
-  res.render('logreg', { title: 'Вход или регистрация', error: null });
+  const error = req.session.authError || null;
+  delete req.session.authError;
+  res.render('logreg', { title: 'Вход или регистрация', error: error });
 });
 
 router.post('/logreg', async function (req, res, next) {
@@ -19,7 +21,8 @@ router.post('/logreg', async function (req, res, next) {
       user = new User({ username: username, passwordHash: await bcrypt.hash(password, 12) });
       await user.save();
     } else if (!await bcrypt.compare(password, user.passwordHash)) {
-      return res.sendStatus(401);
+      req.session.authError = 'Неверное имя пользователя или пароль.';
+      return res.redirect('/logreg');
     }
     await new Promise(function (resolve, reject) {
       req.session.regenerate(function (error) { error ? reject(error) : resolve(); });
@@ -31,7 +34,8 @@ router.post('/logreg', async function (req, res, next) {
     res.redirect('/');
   } catch (error) {
     if (error.code === 11000) {
-      return res.sendStatus(409);
+      req.session.authError = 'Не удалось создать аккаунт с таким именем.';
+      return res.redirect('/logreg');
     }
     next(error);
   }
