@@ -1,12 +1,16 @@
 const app = require('../app');
 const { connect } = require('../config/mongo');
+const { seedTrainings } = require('../data/seed-trainings');
 
 const port = process.env.PORT || 3000;
-connect().then(function () {
+connect().then(async function () {
+  if (process.env.SEED_ON_START === '1') {
+    await seedTrainings();
+  }
   app.listen(port, function () {
     console.log('BOX Club запущен на порту ' + port);
   });
 }).catch(function (error) {
-  console.error('Не удалось подключиться к MongoDB:', error.message);
+  console.error('Не удалось запустить BOX Club:', error.message);
   process.exit(1);
 });
