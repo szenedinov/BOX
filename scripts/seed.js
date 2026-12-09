@@ -1,3 +1,4 @@
+require('dotenv').config();
 const { connect } = require('../config/mongo');
 const { Training } = require('../models/training');
 const trainings = require('../data/trainings');
