@@ -1,17 +1,39 @@
 const express = require('express');
+const bcrypt = require('bcryptjs');
+const { User } = require('../models/user');
 const router = express.Router();
 
 router.get('/logreg', function (req, res) {
   res.render('logreg', { title: 'Вход или регистрация', error: null });
 });
 
-router.post('/logreg', function (req, res) {
+router.post('/logreg', async function (req, res, next) {
   const username = String(req.body.username || '').trim();
   const password = String(req.body.password || '');
-  if (!username || !password) {
-    return res.sendStatus(400);
+  if (username.length < 3 || username.length > 32 || password.length < 8) {
+    return res.status(400).render('logreg', { title: 'Вход или регистрация', error: 'Имя — от 3 до 32 символов, пароль — не короче 8.' });
   }
-  res.redirect('/logreg');
+  try {
+    let user = await User.findOne({ username: username });
+    if (!user) {
+      user = new User({ username: username, passwordHash: await bcrypt.hash(password, 12) });
+      await user.save();
+    } else if (!await bcrypt.compare(password, user.passwordHash)) {
+      return res.sendStatus(401);
+    }
+    await new Promise(function (resolve, reject) {
+      req.session.regenerate(function (error) { error ? reject(error) : resolve(); });
+    });
+    req.session.userId = user._id.toString();
+    await new Promise(function (resolve, reject) {
+      req.session.save(function (error) { error ? reject(error) : resolve(); });
+    });
+    res.redirect('/');
+  } catch (error) {
+    if (error.code === 11000) {
+      return res.sendStatus(409);
+    }
+    next(error);
+  }
 });
-
 module.exports = router;
