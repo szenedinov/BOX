@@ -3,7 +3,8 @@ const router = express.Router();
 const trainings = require('../data/trainings');
 
 router.get('/:slug', function (req, res, next) {
-  const training = trainings.find(function (item) { return item.slug === req.params.slug; });
+  const { slug } = req.params;
+  const training = trainings.find(function (item) { return item.slug === slug; });
   if (!training) return next();
   res.render('training', { title: training.title, training: training });
 });
