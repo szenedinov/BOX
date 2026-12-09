@@ -1,3 +1,10 @@
+const { connect, client } = require('../config/mongo');
 const trainings = require('../data/trainings');
 
-console.table(trainings.map(({ slug, title, level }) => ({ slug, title, level })));
+connect().then(async function (db) {
+  await db.collection('trainings').deleteMany({});
+  await db.collection('trainings').insertMany(trainings);
+  console.log('Добавлены программы тренировок:', trainings.length);
+}).catch(console.error).finally(function () {
+  return client.close();
+});
