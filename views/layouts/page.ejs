@@ -12,7 +12,7 @@
   <header class="site-header">
     <a class="brand" href="/" aria-label="BOX Club — на главную"><span class="brand-mark">B</span><span class="brand-name">BOX</span><span class="brand-club">CLUB</span></a>
     <nav class="main-nav" aria-label="Главная навигация">
-      <a href="/#training">Тренировки</a><a href="/#club">О клубе</a><a href="/#schedule">Расписание</a>
+      <a href="/#training">Тренировки</a><% if (navItems) { navItems.forEach(function(item) { %><a href="/trainings/<%= item.slug %>"><%= item.title %></a><% }); } %><a href="/#club">О клубе</a><a href="/#schedule">Расписание</a>
     </nav>
     <a class="header-cta" href="/#join">Записаться</a>
   </header>
