@@ -11,4 +11,4 @@ const trainingSchema = new Schema({
   order: { type: Number, default: 0 }
 });
 
-module.exports = trainingSchema;
+module.exports.Training = mongoose.model('Training', trainingSchema);
