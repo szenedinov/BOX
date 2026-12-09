@@ -6,12 +6,16 @@
 
 1. Скопируй `.env.example` в `.env` и задай случайный `SESSION_SECRET`.
 2. Выполни `docker compose up -d --build`.
-3. Для первичного заполнения каталога выполни `docker compose exec app npm run seed`. Эта команда заменяет содержимое каталога тренировок.
+3. Для первичного заполнения каталога выполни `docker compose exec app npm run seed`. Команда добавляет недостающие программы.
 4. Открой [BOX Club](http://localhost:3000).
 
 ## Запуск с Node.js и MongoDB
 
 Запусти MongoDB, скопируй `.env.example` в `.env`, задай `SESSION_SECRET` и проверь `MONGODB_URI`. Затем выполни `npm install`, `npm run seed` и `npm start`.
+
+## Публикация на Render
+
+Создай Web Service из ветки `main` с Docker. В настройках сервиса задай `MONGODB_URI` для облачной MongoDB и сгенерируй `SESSION_SECRET`. Установи `SEED_ON_START=1`, чтобы первый запуск заполнил каталог. Переменную `PORT` задаёт Render.
 
 ## Ветки
 
