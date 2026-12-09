@@ -22,6 +22,8 @@ app.use(session({
 app.use(express.static(path.join(__dirname, 'public')));
 app.use(function (req, res, next) {
   res.locals.navItems = require('./data/trainings');
+  if (req.method === 'GET') req.session.visits = (req.session.visits || 0) + 1;
+  res.locals.visitCount = req.session.visits || 0;
   next();
 });
 app.use('/', indexRouter);
