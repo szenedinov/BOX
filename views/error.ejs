@@ -1,2 +1,7 @@
-<% layout('layouts/page') %>
-<section class="section error-page"><p class="eyebrow">BOX CLUB</p><h1><%= title %></h1><p><%= message || 'Проверь адрес страницы или попробуй ещё раз.' %></p><a class="button button-dark" href="/">На главную <span>↗</span></a></section>
+<% layout('./layout/page.ejs') %>
+<section class="section error-page">
+  <p class="eyebrow">BOX CLUB</p>
+  <h1><%= title %></h1>
+  <p><%= message || 'Проверь адрес страницы или попробуй ещё раз.' %></p>
+  <a class="button button-dark" href="/">На главную <span>↗</span></a>
+</section>
